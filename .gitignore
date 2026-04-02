@@ -133,3 +133,5 @@ dmypy.json
 .deployment
 
 .idea
+
+.old_yadisk.py
