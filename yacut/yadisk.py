@@ -1,9 +1,7 @@
 import os
 import asyncio
 import aiohttp
-import json
 
-from . import app
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
 

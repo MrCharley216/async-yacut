@@ -38,7 +38,9 @@ def index_view():
         flash(f'Ваша новая ссылка готова: http://yacut.ru/{new_url.short}')
     return render_template('link.html', form=form)
 
+
 uploaded_files = []
+
 
 @app.route('/files', methods=['GET', 'POST'])
 async def add_files_view():
