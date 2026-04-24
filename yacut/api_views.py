@@ -3,23 +3,22 @@ from flask import jsonify, request
 from . import app, db
 from .models import URLMap
 from .error_handlers import InvalidAPIUsage
-from .views import get_unique_short_id
+from .utils import get_unique_short_id
 
 
-@app.route('/api/id', methods=['POST'])
+@app.route('/api/id/', methods=['POST'])
 def add_short_link():
     data = request.get_json()
     if 'original' not in data:
         raise InvalidAPIUsage('Не добавлен оригинал ссылки!')
-    if 'short' not in data:
-        custom_id = get_unique_short_id()
+    custom_id = data.get('short') or get_unique_short_id()
     urlmap = URLMap()
     urlmap.original = data.get('original')
     urlmap.short = custom_id
     urlmap.from_dict(data)
     db.session.add(urlmap)
     db.session.commit()
-    return jsonify({})
+    return jsonify({'urlmap': urlmap.to_dict()}), 201
 
 
 @app.route('/api/id/<string:custom_id>', methods=['GET'])

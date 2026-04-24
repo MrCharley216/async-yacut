@@ -49,25 +49,36 @@
         </div>
       </div>
     </div>
+    {% if new_url %}
     <div class="container">
       <div class="row ">
         <div class="col-sm">
         </div>
         <div class="col-sm">
           <p class="py-3 mb-3">
-            {% with messages = get_flashed_messages() %}
-              {% if messages %}
-                {% for message in messages %}
-                  {{ message }}
-                {% endfor %}
-              {% endif %}
-            {% endwith %}
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Ваша короткая ссылка</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <a href="{{ url_for('redirect_view', short_id=new_url.short, _external=True) }}">
+                      {{ url_for('redirect_view', short_id=new_url.short, _external=True) }}
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </p>
         </div>
         <div class="col-sm">
         </div>
       </div>
     </div>
+    {% endif %}
   </section>
 </main>
 {% endblock %}

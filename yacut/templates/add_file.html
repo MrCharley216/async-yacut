@@ -21,7 +21,9 @@
                 {% endfor %}
               </p>
             {% endif %}
-            {{ form.submit(class="button px-4 py-2 btn-primary") }}
+            <button type="submit" class="btn btn-primary px-4 py-2">
+              {{ form.submit.label.text }}
+            </button>
           </form>
         </div>
         <div class="col-sm">
@@ -47,7 +49,9 @@
                     <tr>
                       <td>{{ file.filename }}</td>
                       <td>
-                        <a href="{{ file.short_id }}" target="_blank">{{ file.short_id }}</a>
+                        <a href="{{ url_for('redirect_view', short_id=new_url.short, _external=True) }}">
+                          {{ url_for('redirect_view', short_id=new_url.short, _external=True) }}
+                        </a>
                       </td>
                     </tr>
                   {% endfor %}
