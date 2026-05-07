@@ -22,8 +22,12 @@ def add_short_link():
     if 'url' not in data:
         raise InvalidAPIUsage('"url" является обязательным полем!')
     custom_id = data.get('custom_id') or get_unique_short_id()
-    if len(custom_id) > MAX_CUSTOM_ID_LENGTH or not VALID_SHORT_PATTERN.match(custom_id):
-        raise InvalidAPIUsage('Указано недопустимое имя для короткой ссылки', 400)
+    if (len(custom_id) > MAX_CUSTOM_ID_LENGTH or
+            not VALID_SHORT_PATTERN.match(custom_id)):
+        raise InvalidAPIUsage(
+            'Указано недопустимое имя для короткой ссылки',
+            400
+        )
     urlmap = URLMap()
     urlmap.original = data.get('url')
     urlmap.short = custom_id

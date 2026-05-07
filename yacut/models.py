@@ -1,6 +1,5 @@
 from datetime import datetime
 
-from flask import request
 from yacut import db
 
 from .utils import get_unique_short_id
@@ -25,7 +24,10 @@ class URLMap(db.Model):
                 setattr(self, field, data[field])
 
     @classmethod
-    def create(cls, original, short=None, commit=True, original_validate=True):
+    def create(cls, original,
+               short=None, commit=True,
+               original_validate=True
+    ):
         if not original:
             raise ValueError('Введите полную ссылку.')
         if original_validate:
@@ -36,7 +38,9 @@ class URLMap(db.Model):
                 raise ValueError('Неправильный адрес')
         if short:
             if short == 'files' or cls.query.filter_by(short=short).first():
-                raise ValueError('Предложенный вариант короткой ссылки уже существует.')
+                raise ValueError(
+                    'Предложенный вариант короткой ссылки уже существует.'
+                )
         existing_url = cls.query.filter_by(original=original).first()
         if existing_url:
             return existing_url

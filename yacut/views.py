@@ -1,9 +1,6 @@
-import string
-import random
-
 from flask import render_template, redirect
 
-from . import app, db
+from . import app
 from .error_handlers import InvalidAPIUsage
 from .models import URLMap
 from .forms import URLForm, FileForm
