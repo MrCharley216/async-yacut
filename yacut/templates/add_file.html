@@ -40,8 +40,8 @@
               <table class="table">
                 <thead>
                   <tr>
-                    <th>Имя файла</th>
-                    <th>Ссылка</th>
+                    <th>Название файла</th>
+                    <th>Короткая ссылка</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -49,8 +49,8 @@
                     <tr>
                       <td>{{ file.filename }}</td>
                       <td>
-                        <a href="{{ url_for('redirect_view', short_id=new_url.short, _external=True) }}">
-                          {{ url_for('redirect_view', short_id=new_url.short, _external=True) }}
+                        <a href="{{ url_for('redirect_view', short_id=file.short, _external=True) }}">
+                          {{ url_for('redirect_view', short_id=file.short, _external=True) }}
                         </a>
                       </td>
                     </tr>

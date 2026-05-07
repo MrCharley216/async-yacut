@@ -4,6 +4,7 @@ import random
 from flask import render_template, redirect
 
 from . import app, db
+from .error_handlers import InvalidAPIUsage
 from .models import URLMap
 from .forms import URLForm, FileForm
 from .yadisk import upload_files_to_yadisk
@@ -56,4 +57,4 @@ def redirect_view(short_id):
     urlmap = URLMap.query.filter_by(short=short_id).first()
     if urlmap:
         return redirect(urlmap.original)
-    return 404
+    raise InvalidAPIUsage('Короткая ссылка не найдена', 404)

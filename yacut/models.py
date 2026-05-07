@@ -34,18 +34,16 @@ class URLMap(db.Model):
                 original.startswith('https://')
             ):
                 raise ValueError('Неправильный адрес')
+        if short:
+            if short == 'files' or cls.query.filter_by(short=short).first():
+                raise ValueError('Предложенный вариант короткой ссылки уже существует.')
         existing_url = cls.query.filter_by(original=original).first()
         if existing_url:
             return existing_url
         if not short:
-            candidate = get_unique_short_id()
-            if not cls.query.filter_by(short=candidate).first():
-                short = candidate
-        else:
-            if cls.query.filter_by(short=short).first() or short == 'files':
-                raise ValueError(
-                    'Предложенный вариант короткой ссылки уже существует.'
-                )
+            short = get_unique_short_id()
+            while cls.query.filter_by(short=short).first():
+                short = get_unique_short_id()
         urlmap = cls(original=original, short=short)
         if commit:
             db.session.add(urlmap)
