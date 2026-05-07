@@ -27,7 +27,7 @@ class URLMap(db.Model):
     def create(cls, original,
                short=None, commit=True,
                original_validate=True
-    ):
+               ):
         if not original:
             raise ValueError('Введите полную ссылку.')
         if original_validate:
