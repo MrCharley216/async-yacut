@@ -1,7 +1,8 @@
 from flask_wtf import FlaskForm
 from wtforms import URLField, MultipleFileField, SubmitField, ValidationError
-from wtforms.validators import DataRequired, Optional, Length
+from wtforms.validators import DataRequired, Optional, Length, Regexp
 
+from .yadisk import VALID_SHORT_PATTERN, MAX_CUSTOM_ID_LENGTH
 
 FORBIDDEN_SHORTS = {'files', 'api', 'static'}
 
@@ -15,7 +16,14 @@ class URLForm(FlaskForm):
     )
     custom_id = URLField(
         'Ваш вариант короткой ссылки',
-        validators=[Optional(), Length(1, 16)]
+        validators=[
+            Optional(),
+            Length(1, MAX_CUSTOM_ID_LENGTH),
+            Regexp(
+                VALID_SHORT_PATTERN,
+                message='Указано недопустимое имя для короткой ссылки'
+            )
+        ]
     )
     submit = SubmitField('Создать')
 

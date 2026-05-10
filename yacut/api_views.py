@@ -1,20 +1,16 @@
 from http import HTTPStatus
 
 from sqlalchemy.exc import IntegrityError
-from flask import jsonify, request
-import re
+from flask import jsonify, request, url_for
 
 from . import app, db
+from .yadisk import VALID_SHORT_PATTERN, MAX_CUSTOM_ID_LENGTH
 from .models import URLMap
 from .error_handlers import InvalidAPIUsage
-from .utils import get_unique_short_id
+from .short_id_generator import get_unique_short_id
 
 
-VALID_SHORT_PATTERN = re.compile(r'^[A-Za-z0-9]+$')
-MAX_CUSTOM_ID_LENGTH = 16
-
-
-@app.route('/api/id/', methods=['POST'])
+@app.route('/api/id/', methods=('POST',))
 def add_short_link():
     data = request.get_json(silent=True)
     if data is None:
@@ -28,23 +24,29 @@ def add_short_link():
             'Указано недопустимое имя для короткой ссылки',
             400
         )
-    urlmap = URLMap()
-    urlmap.original = data.get('url')
-    urlmap.short = custom_id
-    urlmap.from_dict(data)
+    original_link = data['url']
+    short = custom_id
     try:
-        db.session.add(urlmap)
-        db.session.commit()
-    except IntegrityError:
+        new_url = URLMap.create(
+            original=original_link,
+            short=short,
+            commit=True,
+            original_validate=True
+        )
+    except ValueError:
         db.session.rollback()
         raise InvalidAPIUsage(
             'Предложенный вариант короткой ссылки уже существует.', 400
         )
-    return jsonify({'url': urlmap.original,
-                    'short_link': f'http://localhost/{urlmap.short}'}), 201
+    return jsonify({'url': new_url.original,
+                    'short_link': url_for(
+                        'redirect_view',
+                        short_id=new_url.short,
+                        _external=True
+                    )}), 201
 
 
-@app.route('/api/id/<string:custom_id>/', methods=['GET'])
+@app.route('/api/id/<string:custom_id>/', methods=('GET',))
 def get_original_link(custom_id):
     urlmap = URLMap.query.filter_by(short=custom_id).first()
     if not urlmap:

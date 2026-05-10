@@ -1,4 +1,5 @@
 import os
+import re
 import asyncio
 import aiohttp
 
@@ -9,6 +10,8 @@ API_HOST = 'https://cloud-api.yandex.net/'
 API_VERSION = 'v1'
 DISK_INFO_URL = f'{API_HOST}{API_VERSION}/disk/'
 BASE_URL = 'https://cloud-api.yandex.net/v1/disk/resources/upload'
+VALID_SHORT_PATTERN = re.compile(r'^[A-Za-z0-9]+$')
+MAX_CUSTOM_ID_LENGTH = 16
 
 load_dotenv()
 DISK_TOKEN = os.environ.get('DISK_TOKEN')

@@ -7,7 +7,7 @@ from .forms import URLForm, FileForm
 from .yadisk import upload_files_to_yadisk
 
 
-@app.route('/', methods=['GET', 'POST'])
+@app.route('/', methods=('GET', 'POST'))
 def index_view():
     form = URLForm()
     new_url = None
@@ -22,15 +22,16 @@ def index_view():
                 original_validate=True
             )
         except ValueError as error:
-            if 'короткой ссылки уже существует' in str(error):
-                form.custom_id.errors.append(str(error))
+            str_error = str(error)
+            if 'короткой ссылки уже существует' in str_error:
+                form.custom_id.errors.append(str_error)
             else:
                 # Ошибки валидации original_link или пустой ссылки
-                form.original_link.errors.append(str(error))
+                form.original_link.errors.append(str_error)
     return render_template('link.html', form=form, new_url=new_url)
 
 
-@app.route('/files', methods=['GET', 'POST'])
+@app.route('/files', methods=('GET', 'POST'))
 async def add_files_view():
     form = FileForm()
     file_links = []
@@ -40,12 +41,11 @@ async def add_files_view():
             'filename': file.filename,
             'short_id': URLMap.create(
                 original=original,
-                commit=(i == len(urls) - 1),
+                commit=(commit_quantity == len(urls) - 1),
                 original_validate=True
             ).get_short_url()
-        } for i, (file, original) in enumerate(
+        } for commit_quantity, (file, original) in enumerate(
             zip(form.files.data, urls))]
-        print(file_links)
     return render_template('add_file.html', form=form, files=file_links)
 
 

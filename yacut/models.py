@@ -2,13 +2,13 @@ from datetime import datetime
 
 from yacut import db
 
-from .utils import get_unique_short_id
+from .short_id_generator import get_unique_short_id
 
 
 class URLMap(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     original = db.Column(db.String(), unique=True, nullable=False)
-    short = db.Column(db.String(), nullable=True, unique=True, )
+    short = db.Column(db.String(), nullable=True, unique=True)
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
 
     def to_dict(self):
