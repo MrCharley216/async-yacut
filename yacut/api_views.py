@@ -1,6 +1,5 @@
 from http import HTTPStatus
 
-from sqlalchemy.exc import IntegrityError
 from flask import jsonify, request, url_for
 
 from . import app, db
